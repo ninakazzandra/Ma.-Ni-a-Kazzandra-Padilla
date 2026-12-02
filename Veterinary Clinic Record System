@@ -1,0 +1,168 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    int choice, choice2, quantity;
+    float total = 0, grandTotal = 0;
+    
+    string add;
+    string ownerName = "Not registered", phone = "N/A", petName = "Not registered", breed = "N/A";
+    string medHistory = "none", treatmentLog = "none", vaccineLog = "none";
+    int petID = 1001;
+
+    cout << "WELCOME TO LUXE PET VET CLINIC" << endl;
+
+    do {
+        cout << "Please Select a Service";
+        cout << "Register Pet & Owner     press 1" << endl;
+        cout << "Treatment                press 2" << endl;
+        cout << "Vaccination Schedule     press 3" << endl;
+        cout << "Add Medical History      press 4" << endl;
+        cout << "View Pet Record          press 5" << endl;
+        cout << "Please enter the number of the service you want : ";
+        cin >> choice;
+        cout << endl;
+        
+        total = 0;
+
+        switch (choice) {
+            case 1:
+                cout << "Register Pet & Owner : " << endl;
+                cout << "Owner Name : ";
+                (cin, ownerName);
+                cout << "Phone Number : ";
+                (cin, phone);
+                cout << "Pet Name : ";
+                (cin, petName);
+                cout << "Species/Breed : ";
+                (cin, breed);
+                cout << "Registered! Pet ID is : " << petID << endl;
+                break;
+
+            case 2:
+                cout << "TREATMENT" << endl;
+                cout << "Treatment Rates";
+                cout << "Check-up / Consultation   P500  | press 1" << endl;
+                cout << "Deworming                 P350  | press 2" << endl;
+                cout << "Minor Surgery             P5000 | press 3" << endl;
+                cout << "Please press number : ";
+                cin >> choice2;
+                cout << endl;
+
+                if (choice2 < 1 || choice2 > 3) {
+                    cout << "Wrong code. Try again!" << endl;
+                    break;
+                }
+
+                cout << "How many sessions?: ";
+                cin >> quantity;
+
+                switch (choice2) {
+                    case 1:
+                        total = 500 * quantity;
+                        treatmentLog = "Check-up / Consultation";
+                        break;
+                    case 2:
+                        total = 350 * quantity;
+                        treatmentLog = "Deworming";
+                        break;
+                    case 3:
+                        total = 5000 * quantity;
+                        treatmentLog = "Minor Surgery";
+                        break;
+                }
+                break;
+
+            case 3:
+                cout << "VACCINATION SCHEDULE" << endl;
+                cout << "Vaccine rates";
+                cout << "Rabies (next dose in 1 year)    P600 | press 1" << endl;
+                cout << "5-in-1 (booster in 1 month)     P800 | press 2" << endl;
+                cout << "Kennel Cough (booster in 6 mo)  P700 | press 3" << endl;
+                cout << "Please press number : ";
+                cin >> choice2;
+                cout << endl;
+
+                if (choice2 < 1 || choice2 > 3) {
+                    cout << "Wrong code. Try again!" << endl;
+                    break;
+                }
+
+                switch (choice2) {
+                    case 1:
+                        total = 600;
+                        vaccineLog = "Rabies (next dose in 1 year)";
+                        break;
+                    case 2:
+                        total = 800;
+                        vaccineLog = "5-in-1 (booster in 1 month)";
+                        break;
+                    case 3:
+                        total = 700;
+                        vaccineLog = "Kennel Cough (booster in 6 mo)";
+                        break;
+                }
+                cout << "Vaccination scheduled!" << endl;
+                break;
+
+            case 4:
+                cout << "Enter medical history note : ";
+                (cin, medHistory);
+                cout << "Saved!" << endl;
+                break;
+
+            case 5:
+                cout << "PET RECORD" << endl;
+                cout << "Pet ID  : " << petID << endl;
+                cout << "Pet     : " << petName << " (" << breed << ")" << endl;
+                cout << "Owner   : " << ownerName << " | " << phone << endl;
+
+                cout << "Medical history:" << endl;
+                if (medHistory == "none") {
+                    cout << "  (none)" << endl;
+                } else {
+                    cout << "  - " << medHistory << endl;
+                }
+
+                cout << "Treatment log :" << endl;
+                if (treatmentLog == "none") {
+                    cout << "  (none)" << endl;
+                } else {
+                   cout << "  - " << treatmentLog << endl;
+                }
+
+                cout << "Upcoming Vaccinations :" << endl;
+                if (vaccineLog == "none") {
+                    cout << "  (none)" << endl;
+                } else {
+                    cout << "  - " << vaccineLog << endl;
+                }
+
+                cout << "Current bill : P " << grandTotal << endl;
+                break;
+
+            default:
+                cout << "Wrong code. Try again!" << endl;
+                break;
+        }
+
+        cout << endl;
+        if (total > 0) {
+            grandTotal += total;
+            cout << "Charge added: P " << total << endl;
+            cout << "Bill of " << petName << " is now: P " << grandTotal << endl;
+        }
+        
+        cout << "Is there anything else you would like to do?? (yes/no): ";
+        cin >> add;
+        cout << endl;
+
+    } while (add == "yes" || add == "Yes" || add == "YES");
+    cout << "Clinic total for today is P" << grandTotal << endl;
+    cout << "Please pay at the counter";
+    cout << "Thank you and come again!" << endl;
+
+    return 0;
+}
